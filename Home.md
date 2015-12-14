@@ -22,6 +22,7 @@ define-handler 是一个宏，它有五个参数
 * lambda-list。函数的参数列表，其中的关键字参数可以与路由中的同名占位符一一对应
 * body。具体的处理逻辑
 具体的使用参见下列的各个例子
+
 ### 使用 query string 中的参数
 
 ```lisp
@@ -61,6 +62,14 @@ curl 'http://localhost:4242/foobar'
   "<h1>Hello, world!</h1>")
 ```
 显然，以浏览器打开http://localhost:4242/plain，看到的是原原本本的返回值。而打开http://localhost:4242/html时，返回的内容被浏览器解读为 HTML 代码进行了渲染，看到的是一级标题形式的文字。
+
+## render
+define-handler 中特殊的 declare 语法，最终是依赖于 render 函数进行实现的。render 函数将传入的参数以指定的格式进行转换并输出，它接受的关键字参数如下：
+* file。传入的是一个文件的路径，该路径对应的文件的内容会尽数返回给发起请求的 HTTP 客户端
+* html。对应的参数为字符串，返回的头部中 Content-Type 将为 text/html
+* json。对应的参数为任意的 CL 中的值，将会调用第三方库 cl-json 将参数转换为对应的 JSON 文本，返回给 HTTP 客户端。返回的头部中 Content-Type 将为 application/json
+* nothing。返回长度为0的成功应答
+* plain。对应的参数为字符串，返回的头部中 Content-Type 将为 text/plain
 
 ## start
 ## stop
