@@ -21,6 +21,7 @@ define-handler 是一个宏，它有五个参数
 * name。函数名。define-handler 会定义出两个两个函数，name 即为其中一个函数的名字。另一个函数的名字为 verb/name 的形式，专职用于响应 HTTP 请求及处理返回数据
 * lambda-list。函数的参数列表，其中的关键字参数可以与路由中的同名占位符一一对应
 * body。具体的处理逻辑
+
 具体的使用参见下列的各个例子
 
 ### 使用 query string 中的参数
@@ -71,5 +72,24 @@ define-handler 中特殊的 declare 语法，最终是依赖于 render 函数进
 * nothing。返回长度为0的成功应答
 * plain。对应的参数为字符串，返回的头部中 Content-Type 将为 text/plain
 
+render 函数的各个关键字参数是互斥的，即每次调用只能使用其中的一个关键字参数，否则会抛出错误
+
 ## start
 ## stop
+## with-http-body
+with-http-body 是一个为了方便处理存放在 HTTP 体中的数据而提供的宏，可以在 define-handler 的参数列表不足以对付的情况下，直接操作 HTTP 体中的数据，如按照 query string 进行解析等，一个例子如下：
+
+```lisp
+(define-handler :put "/" handle-put ()
+  (declare (format plain))
+  (with-http-body ((foo bar) :parser :qs)
+    (format nil "foo: ~A, bar: ~A" foo bar)))
+```
+使用 curl 请求如下
+```
+curl -X PUT 'http://localhost:4242/' --data 'foo=123&bar=456'
+```
+最终的返回结果为
+```
+foo: 123, bar: 456
+```
