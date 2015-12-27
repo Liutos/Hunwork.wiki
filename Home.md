@@ -64,6 +64,19 @@ curl 'http://localhost:4242/foobar'
 ```
 显然，以浏览器打开http://localhost:4242/plain，看到的是原原本本的返回值。而打开http://localhost:4242/html时，返回的内容被浏览器解读为 HTML 代码进行了渲染，看到的是一级标题形式的文字。
 
+## md5
+md5 用于从一串字符中按照 MD5 算法计算出一个32位长的、由16进制字符组成的摘要信息。默认情况下输出的16进制字符为小写形式，可通过关键字参数 upper-case-p 来要求其返回大写形式的结果，示例如下
+
+```lisp
+(md5 (format nil "Hello, world!~%"))
+```
+
+上述代码的返回结果与下列命令行语句的结果一致
+
+```sh
+echo 'Hello, world!' | md5sum
+```
+
 ## render
 define-handler 中特殊的 declare 语法，最终是依赖于 render 函数进行实现的。render 函数将传入的参数以指定的格式进行转换并输出，它接受的关键字参数如下：
 * file。传入的是一个文件的路径，该路径对应的文件的内容会尽数返回给发起请求的 HTTP 客户端
